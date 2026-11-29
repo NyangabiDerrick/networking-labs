@@ -1,2 +1,6 @@
-# networking-labs
-Hands-on networking labs built in GNS3 on Ubuntu, each documented with topology, configs, screenshots and packet captures.
+# Networking Labs
+My hands-on networking labs built in GNS3.
+
+| Lab | Topic |
+|-----|-------|
+| [Lab2](Lab2/) | Basic LAN with a switch and three PCs |
