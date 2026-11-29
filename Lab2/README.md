@@ -36,12 +36,12 @@ Build a small LAN in GNS3, assing static IPs, verify connectivity, and observe A
 ## Packet Capture
 ![Wireshark](screenshots/wireshark-PC1toSwitch.png)
 
-[When PC1 pinged PC2, it first needed PC2's MAC address, so it sent an **ARP request** as a broadcast asking "Who has 192.168.10.2?". The switch flooded this broadcast out of all its ports, and only PC2 answered with an **ARP reply** giving its MAC address. The switch also learned which port each MAC address was on. With the MAC known, PC1 sent an **ICMP echo request** (the ping) directly to PC2, and PC2 returned an **ICMP echo reply**, confirming connectivity between the two devices.
+[When PC1 pinged PC2, it first needed PC2's MAC address, so it sent an **ARP request** as a broadcast asking "Who has 192.168.10.2?". The switch flooded this broadcast out of all its ports, and only PC2 answered with an **ARP reply** giving its MAC address. The switch also learned which port each MAC address was on. With the MAC known, PC1 sent an **ICMP echo request** (the ping) directly to PC2, and PC2 returned an **ICMP echo reply**, confirming connectivity between the two devices.]
 
 ## Experiment: Wrong Subnet
 I changed PC3 to 192.168.20.3/24. The ping from PC1 failed because they were on different networks and there was no router.
 
-![Failed ping](showarp&failedping-wrongsubnet.png)
+![Failed ping](screenshots/showarp&failedping-wrongsubnet.png)
 
 ## What I Learned
 - [How a switch learns MAC addresses]
