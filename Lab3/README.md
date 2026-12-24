@@ -51,6 +51,7 @@ When PC1 pinged PC3, it first notices that 192.168.20.1 is on a different networ
 
 ## Experiment: No Router
 I stopped R1, the router connecting the two networks. When PC1 (192.168.10.1) pinged PC3 (192.168.20.1), the ping failed because PC1 had no working gateway to forward traffic to another network. This shows that a router is required for devices on different networks to communicate. 
+
 ![Failed Ping](screenshots/failed-ping.png)
 
 ## What I Learned
