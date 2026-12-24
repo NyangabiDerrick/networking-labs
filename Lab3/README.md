@@ -44,6 +44,27 @@ Connect two separate networks and make PC1 reach PC3, which failed in Lab2 becau
 ![Ping Success](screenshots/ping-success.png)
 ### Traceroute
 ![Traceroute](screenshots/Traceroute.png)
-### Packet Capture
-![Wireshark](screenshots/wireshark-Switch1-to-R1.png)
 
+## Packet Capture
+![Wireshark](screenshots/wireshark-Switch1-to-R1.png)
+When PC1 pinged PC3, it first notices that 192.168.20.1 is on a different network, so it did not ARP for PC3. Instead, it sent an ARP request as a broadcast asking "Who has 192.168.10.254?", which is its default gateway (R1). R1 answered with an ARP reply giving the MAC address of its eth0 interface. PC1 then sent the ICMP echo request to R1's MAC address, while the destination IP address stayed as PC3's. R1 looked up 192.168,20.0/24 in its routing table, forwarded the packet out of eth1 (using its own ARP to find PC3's MAC), and PC3 returned an ICMP echo reply back through R1 to PC1. This showed that the IP addresses stay the same from end to end, while the MAC addresses change at each hop.
+
+## Experiment: No Router
+I stopped R1, the router connecting the two networks. When PC1 (192.168.10.1) pinged PC3 (192.168.20.1), the ping failed because PC1 had no working gateway to forward traffic to another network. This shows that a router is required for devices on different networks to communicate. 
+![Failed Ping](screenshots/failed-ping.png)
+
+## What I Learned
+- A router connects different networks, which a switch alone cannot do.
+- A default gateway is the router address a PC sends traffic to when the destination is outside its network.
+- A PC decides whether a destination is local or remote by comparing it against its own subnet mask.
+- For remote destinations, the PC ARPs for the gateway, not for the final destination. 
+- R1 learns connected routes automatically once its interfaces have IP addresses and are up.
+- The router forwards packets between interfaces (eth0 and eth1) by matching the destination IP to a network in its routing table.
+- IP addresses stay the same end to end, while MAC addresses change at each hop.
+- Without a gateway, or with the router stopped, devices cannot reach other networks.
+- A switch works within one network, while a router works between networks.
+- FRRouting commands (configure terminal, interface, ip address, show ip route) are very similar to Cisco IOS, so the skills carry over.
+- Docker containers can act as routers in GNS3, and vtysh is the shell for configuring FRR.
+
+## Project File
+The exported GNS3 project is [Lab3](Lab3.gns3project)
