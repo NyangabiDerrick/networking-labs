@@ -1,0 +1,48 @@
+# Lab4: VLANs, Trunks, Rapid Spanning Tree Protocol (RSTP) and Link Aggregation Control Protocol (LCAP) with Open vSwitch
+
+## Objective
+Build a switched network in GNS3 using three Open vSwitch switches. Create two VLANs, connect the switches with trunks, prevent a switching loop using with RSTP, and combine two cables into one logical link with LACP.
+
+## Tools
+- Ubuntu, GNS3, Docker
+- Open vSwitch (gns3/openvswitch image)
+- VPCS (Virtual PCs)
+- Wireshark
+
+## Topology
+![Topology](screenshots/topology.png)
+
+Three switches form a loop on purpose: SW1-SW2 (two cables, bonded), SW1-SW3 and SW2-SW3. The triangle is a loop, which lets me observe Spanning Tree preventing it.
+
+| Link | From | To | Purpose |
+|---|---|---|---|
+| 1 | SW1 eth0 | SW2 eth0 | LACP bond member |
+| 2 | SW1 eth1 | SW2 eth1 | LACP bond member |
+| 3 | SW1 eth2 | SW3 eth0 | Trunk |
+| 4 | SW2 eth2 | SW3 eth1 | Trunk (closes the loop) |
+| 5 | PC1 eth0 | SW1 eth3 | VLAN 10 access |
+| 6 | PC2 eth0 | SW3 eth3 | VLAN 10 access |
+| 7 | PC3 eth0 | SW2 eth3 | VLAN 20 access |
+| 8 | PC4 eth0 | SW3 eth4 | VLAN 20 access |
+
+## Addressing and VLAN Table
+| Host | VLAN | IP address |
+|---|---|---|
+| PC1 | 10 | 192.168.10.1/24 |
+| PC2 | 10 | 192.168.10.2/24 |
+| PC3 | 20 | 192.168.20.1/24 |
+| PC4 | 20 | 192.168.20.2/24 |
+
+## Steps
+
+## Verification
+
+## Packet Capture
+
+## Experiments
+
+## What I Learned
+
+## Limitations
+
+## Files
