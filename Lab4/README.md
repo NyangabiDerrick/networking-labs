@@ -39,8 +39,9 @@ I started the three switches (PCs left off to avoid a loop storm) and ran 'ovs-v
 ![Initial OVS State](screenshots/initial-SW1.png)
 ### 2. RSTP
 I enabled RSTP on all switches. SW1 has priority 4096 so it wins the root election, SW2 has 8192 as backup, and SW3 keeps the default 32768. On SW3 one uplink is Forwarding and the other is Alternate (blocked): RSTP is keeping the triangle loop-free.
-![SW1 Root](screenshots/rstp-SW1)
-![SW3 Blocked Port](screenshots/rstp-SW3)
+![SW1 Root](screenshots/rstp-SW1.png)
+![SW3 Blocked Port](screenshots/rstp-SW3.png)
+
 ## Verification
 
 ## Packet Capture
