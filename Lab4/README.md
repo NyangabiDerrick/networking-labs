@@ -57,6 +57,8 @@ SW1 and SW2 are joined by two cables, combined into 'bond0' with LACP (active mo
 ![MAC table](screenshots/fdb.png)
 
 ## Packet Capture
+![Wireshark](screenshots/wireshark-SW1eth2-to-SW3eth0.png)
+On the SW1-SW3 trunk, each frame carries an 802.1Q header with VLAN ID 10. On the link to PC1 the same traffic has no tag, because the switch removes it before delivering to an access port. This is how a single cable carries several VLANs.
 
 ## Experiments
 
