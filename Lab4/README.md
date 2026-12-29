@@ -41,6 +41,9 @@ I started the three switches (PCs left off to avoid a loop storm) and ran 'ovs-v
 I enabled RSTP on all switches. SW1 has priority 4096 so it wins the root election, SW2 has 8192 as backup, and SW3 keeps the default 32768. On SW3 one uplink is Forwarding and the other is Alternate (blocked): RSTP is keeping the triangle loop-free.
 ![SW1 Root](screenshots/rstp-SW1.png)
 ![SW3 Blocked Port](screenshots/rstp-SW3.png)
+### 3. VLANs and Trunks
+Ports to PCs are access ports ('tag=10' or 'tag=20'). Ports between switches are trunks that allow only VLANs 10 and 20 ('trunk=10,20'). OVS creates a VLAN as soon as a port is tagged, so no VLAN database is needed.
+![VLANs on SW3](screenshots/vlans-SW3.png)
 
 ## Verification
 
