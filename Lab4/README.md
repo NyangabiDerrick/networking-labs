@@ -49,6 +49,12 @@ SW1 and SW2 are joined by two cables, combined into 'bond0' with LACP (active mo
 ![LACP status](screenshots/lacp.png)
 
 ## Verification
+- PC1 to PC2 (both VLAN 10, different switches): replies received, so the trunk carries VLAN 10.
+![Same VLAN ping](screenshots/ping-same-vlan\.png)
+- PC1 to PC3 (different VLANs): no reply. VLANs are separate broadcast domains and no router is present.
+![Cross VLAN ping fails](screenshots/ping-cross-vlan-fail.png)
+- The Mac table on SW1 shows each learned MAC with its port and VLAN.
+![MAC table](screenshots/fdb.png)
 
 ## Packet Capture
 
