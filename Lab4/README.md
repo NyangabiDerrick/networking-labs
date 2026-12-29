@@ -61,6 +61,11 @@ SW1 and SW2 are joined by two cables, combined into 'bond0' with LACP (active mo
 On the SW1-SW3 trunk, each frame carries an 802.1Q header with VLAN ID 10. On the link to PC1 the same traffic has no tag, because the switch removes it before delivering to an access port. This is how a single cable carries several VLANs.
 
 ## Experiments
+**1. Link falure (RSTP):** I removed the SW1-SW3 link during a continous ping. After a short pause the blocked path through SW2 became Forwarding and the ping resumed.
+
+**2. Bond failure (LACP):** I removed one cable of the bond. Traffic continued on the other member.
+
+**3. Wrong VLAN:** I moved PC2's switch port to VLAN 20. PC1 could no longer reach PC2, showing that the VLAN tag on the port controls who can communicate.
 
 ## What I Learned
 
