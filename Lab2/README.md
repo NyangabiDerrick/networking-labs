@@ -50,4 +50,4 @@ I changed PC3 to 192.168.20.3/24. The ping from PC1 failed because they were on 
 - Why different networks need a router
 
 ## Project File
-The exported GNS3 project is [Lab2](Lab2.gns3project)
+- [Lab2](Lab2.gns3project)

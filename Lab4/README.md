@@ -68,7 +68,15 @@ On the SW1-SW3 trunk, each frame carries an 802.1Q header with VLAN ID 10. On th
 **3. Wrong VLAN:** I moved PC2's switch port to VLAN 20. PC1 could no longer reach PC2, showing that the VLAN tag on the port controls who can communicate.
 
 ## What I Learned
+- A VLAN splits one switch into separate broadcast domains.
+- A trunk carries several VLANs on one link using 802.1Q tags.
+- A loop of switches is dangerous, and RSTP blocks the redundant path and unblocks it when a link fails.
+- LACP bundles cables into one logical link with automatic failover.
+- Devices in different VLANs need a router to communicate (Lab5).
 
 ## Limitations
+Port security and BPDU (Bridge Protocol Data Unit) guard are Cisco features not available in Open vSwitch, so they are documented as concepts and not built in this lab.
 
 ## Files
+- [Lab4](Lab4.gns3project)
+- [Wireshark](Lab4-SW1eth2-to-SW3eth0)

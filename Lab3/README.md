@@ -68,4 +68,4 @@ I stopped R1, the router connecting the two networks. When PC1 (192.168.10.1) pi
 - Docker containers can act as routers in GNS3, and vtysh is the shell for configuring FRR.
 
 ## Project File
-The exported GNS3 project is [Lab3](Lab3.gns3project)
+- [Lab3](Lab3.gns3project)
