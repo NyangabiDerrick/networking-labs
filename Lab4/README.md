@@ -44,6 +44,9 @@ I enabled RSTP on all switches. SW1 has priority 4096 so it wins the root electi
 ### 3. VLANs and Trunks
 Ports to PCs are access ports ('tag=10' or 'tag=20'). Ports between switches are trunks that allow only VLANs 10 and 20 ('trunk=10,20'). OVS creates a VLAN as soon as a port is tagged, so no VLAN database is needed.
 ![VLANs on SW3](screenshots/vlans-SW3.png)
+### 4. LACP Bond
+SW1 and SW2 are joined by two cables, combined into 'bond0' with LACP (active mode) and carrying VLANs 10 and 20. Both member links are enabled and the LACP negotiation succeeded, so the pair acts as one logical trunk.
+![LACP status](screenshots/lacp.png)
 
 ## Verification
 
