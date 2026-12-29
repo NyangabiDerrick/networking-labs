@@ -34,6 +34,9 @@ Three switches form a loop on purpose: SW1-SW2 (two cables, bonded), SW1-SW3 and
 | PC4 | 20 | 192.168.20.2/24 |
 
 ## Steps
+### 1. Starting State
+I started the three switches (PCs left off to avoid a loop storm) and ran 'ovs-vsctl show'. Each switch has bridges br0-br3, with ports eth0-eth7 and no VLAN settings, so every port is a plain trunk.
+![Initial OVS State](screenshots/initial-SW1.png)
 
 ## Verification
 
